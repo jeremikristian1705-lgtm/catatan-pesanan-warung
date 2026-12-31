@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b4d">
+  <title>Catatan Pesanan Warung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">🍽️</div>
+    <div>
+      <p class="eyebrow">BUKU CATATAN DIGITAL</p>
+      <h1>Catatan Pesanan Warung</h1>
+      <p class="subtitle">Catat pesanan dan pantau pemasukan harian.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-card" aria-label="Ringkasan pemasukan hari ini">
+      <div>
+        <p class="summary-label">Pemasukan hari ini</p>
+        <p class="summary-amount" id="today-income">Rp0</p>
+        <p class="summary-note"><span id="today-order-count">0</span> pesanan tercatat hari ini</p>
+      </div>
+      <div class="summary-icon" aria-hidden="true">📈</div>
+    </section>
+
+    <section class="panel" aria-labelledby="order-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TRANSAKSI</p>
+          <h2 id="order-heading">Catat Pesanan</h2>
+        </div>
+        <span class="step-number">01</span>
+      </div>
+
+      <form id="order-form">
+        <label for="order-menu">Pilih menu</label>
+        <select id="order-menu" required>
+          <option value="">-- Pilih menu --</option>
+        </select>
+
+        <div class="order-controls">
+          <div class="quantity-field">
+            <label for="order-quantity">Jumlah</label>
+            <div class="quantity-control">
+              <button type="button" class="quantity-button" id="decrease-quantity" aria-label="Kurangi jumlah">−</button>
+              <input id="order-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+              <button type="button" class="quantity-button" id="increase-quantity" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+          <div class="total-preview">
+            <span>Total pesanan</span>
+            <strong id="order-total">Rp0</strong>
+          </div>
+        </div>
+        <button type="submit" class="button button-primary button-full">＋ Simpan Pesanan</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="menu-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAFTAR JUALAN</p>
+          <h2 id="menu-heading">Kelola Menu</h2>
+        </div>
+        <span class="step-number">02</span>
+      </div>
+
+      <form id="menu-form" class="menu-form">
+        <input type="hidden" id="menu-id">
+        <div class="form-field">
+          <label for="menu-name">Nama menu</label>
+          <input id="menu-name" type="text" maxlength="60" placeholder="Contoh: Nasi Goreng" required>
+        </div>
+        <div class="form-field">
+          <label for="menu-price">Harga (Rp)</label>
+          <input id="menu-price" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 15000" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" id="save-menu-button">＋ Tambah Menu</button>
+          <button type="button" class="button button-light hidden" id="cancel-edit-button">Batal</button>
+        </div>
+      </form>
+
+      <div id="menu-list" class="menu-list" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="history-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATATAN TRANSAKSI</p>
+          <h2 id="history-heading">Riwayat Hari Ini</h2>
+        </div>
+        <span class="step-number">03</span>
+      </div>
+      <p class="date-line" id="today-date"></p>
+      <div id="order-list" class="order-list" aria-live="polite"></div>
+      <div class="history-footer">
+        <span>Total pemasukan</span>
+        <strong id="history-income">Rp0</strong>
+      </div>
+    </section>
+
+    <p class="privacy-note">🔒 Data tersimpan di browser HP ini. Gunakan browser dan perangkat yang sama agar catatan tetap tersedia.</p>
+  </main>
+
+  <footer>Catatan Pesanan Warung · Dibuat sederhana untuk membantu usaha Anda.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
